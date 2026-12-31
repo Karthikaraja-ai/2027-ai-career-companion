@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Cinema Planner 2027 Global Palette */
+  --color-cream: #faf6e9;
+  --color-cream-dark: #f2ecda;
+  --color-paper: #fffdf7;
+  --color-sky: #a9d6e5;
+  --color-sky-soft: #d9eef5;
+  --color-mint: #c8e5d1;
+  --color-mint-soft: #e6f4ea;
+  --color-yellow: #ffe58c;
+  --color-yellow-soft: #fff3c7;
+  --color-pink: #f1c4d8;
+  --color-pink-soft: #f9e4ee;
+  --color-coral: #e99577;
+  --color-coral-soft: #f7d5c8;
+  --color-charcoal: #242027;
+  --color-ink-secondary: #4a4350;
+  --color-ink-muted: #6e6673;
+  --color-deep-green: #16865b;
+  --color-deep-green-soft: #dcf0e7;
+
+  /* Semantic Aliases */
+  --color-background: var(--color-cream);
+  --color-surface: var(--color-paper);
+  --color-foreground: var(--color-charcoal);
+  --color-border-ink: #242027;
+  --color-border-subtle: rgba(36, 32, 39, 0.14);
+
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-hand: "Patrick Hand", "Segoe Print", cursive;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    /* Dotted cream journal paper inspired by Planner-2027.pdf */
+    background-image: radial-gradient(rgba(36, 32, 39, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--color-charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Crisp accessible focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-deep-green);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature Cinema Planner 2027 Scrapbook Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.planner-card {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-charcoal);
+  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+  box-shadow: 3px 4px 0 0 var(--color-charcoal);
+}
+
+.planner-card-soft {
+  background-color: var(--color-paper);
+  border: 1.5px solid var(--color-charcoal);
+  border-radius: 12px 15px 13px 14px / 14px 12px 15px 13px;
+  box-shadow: 2px 3px 0 0 rgba(36, 32, 39, 0.85);
+}
+
+.planner-card-dashed {
+  background-color: var(--color-paper);
+  border: 1.5px dashed rgba(36, 32, 39, 0.45);
+  border-radius: 14px;
+}
+
+.planner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--color-charcoal);
+  border-radius: 10px 12px 11px 9px / 11px 9px 12px 10px;
+  box-shadow: 2px 2px 0 0 var(--color-charcoal);
+  font-weight: 500;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.planner-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--color-charcoal);
+}
+
+.planner-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--color-charcoal);
+}
+
+.planner-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.planner-input {
+  background-color: var(--color-paper);
+  border: 1.5px solid var(--color-charcoal);
+  border-radius: 10px;
+  color: var(--color-charcoal);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.planner-input:focus {
+  outline: none;
+  border-color: var(--color-deep-green);
+  box-shadow: 0 0 0 3px rgba(22, 134, 91, 0.16);
+}
+
+/* Lined notebook rows */
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(36, 32, 39, 0.1) 31px,
+    rgba(36, 32, 39, 0.1) 32px
+  );
+}
+
+/* Retro display text shadow (matching Planner-2027 cover & headings) */
+.title-shadow-pink {
+  text-shadow: 2px 2px 0 var(--color-pink), 3px 3px 0 var(--color-charcoal);
+}
+
+.title-shadow-yellow {
+  text-shadow: 2px 2px 0 var(--color-yellow), 3px 3px 0 var(--color-charcoal);
+}
+
+.title-shadow-mint {
+  text-shadow: 2px 2px 0 var(--color-mint), 3px 3px 0 var(--color-charcoal);
+}
+
+/* Subtle paper scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 32, 39, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 32, 39, 0.42);
+}
+
+@keyframes gentle-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: gentle-fade 220ms ease-out;
+}
