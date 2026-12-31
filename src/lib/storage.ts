@@ -1,9 +1,14 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import type { CompanionDatabase, SkillRecord, SystemStatus } from "@/types/companion";
 import { DEFAULT_NQT_CONFIG } from "@/lib/nqt-data";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+// Use writable /tmp on serverless read-only filesystems (e.g. Vercel without Supabase yet)
+const DATA_DIR =
+  process.env.VERCEL === "1"
+    ? path.join(os.tmpdir(), "2027-ai-career-companion-data")
+    : path.join(process.cwd(), "data");
 const BACKUP_DIR = path.join(DATA_DIR, "backups");
 const DB_FILE = path.join(DATA_DIR, "companion-db.json");
 
