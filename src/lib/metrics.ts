@@ -84,7 +84,16 @@ function computeStreak(dates: string[]): number {
 }
 
 export function computeOverallCareerMetrics(db: CompanionDatabase): OverallCareerMetrics {
-  const totalStudyMinutes = db.studySessions.reduce((acc, s) => acc + s.minutes, 0);
+  // Estimate learning time from verified completed work when older sessions were not
+  // explicitly logged. These are planning estimates, not stopwatch-recorded hours.
+  const loggedStudyMinutes = db.studySessions.reduce((acc, s) => acc + s.minutes, 0);
+  const completedRoadmapTopics = Object.entries(db.roadmap.topicCompleted)
+    .filter(([, done]) => done).length;
+  const uniqueAcceptedProblems = computeUniqueLeetCodeStats(db).uniqueCount;
+  const estimatedRoadmapMinutes = completedRoadmapTopics * 30;
+  const estimatedLeetCodeMinutes = uniqueAcceptedProblems * 45;
+  const estimatedStudyMinutes = estimatedRoadmapMinutes + estimatedLeetCodeMinutes;
+  const totalStudyMinutes = loggedStudyMinutes + estimatedStudyMinutes;
   const totalStudyHours = Math.round((totalStudyMinutes / 60) * 10) / 10;
 
   const activeDateSet = new Set<string>();
@@ -173,9 +182,22 @@ export function computeOverallCareerMetrics(db: CompanionDatabase): OverallCaree
   // Monthly comparison series across all 12 months of 2027
   const monthlySeries = ANNUAL_2027_ROADMAP.map((m) => {
     const prefix = m.id; // e.g. "2027-01"
-    const mins = db.studySessions
+    const loggedMins = db.studySessions
       .filter((s) => s.date.startsWith(prefix))
       .reduce((a, s) => a + s.minutes, 0);
+    const monthTopicKeys = m.weeks.flatMap((w) =>
+      w.topics.map((t) => `${w.id}:${t}`)
+    );
+    const estimatedTopicMins = monthTopicKeys.filter((k) => db.roadmap.topicCompleted[k]).length * 30;
+    const estimatedLeetCodeMins = db.leetcodeProblems
+      .filter((p) => p.accepted && (p.solvedDate ?? p.createdAt).startsWith(prefix))
+      .reduce((seen, p) => {
+        if (seen.ids.has(p.number)) return seen;
+        seen.ids.add(p.number);
+        seen.minutes += 45;
+        return seen;
+      }, { ids: new Set<number>(), minutes: 0 }).minutes;
+    const mins = loggedMins + estimatedTopicMins + estimatedLeetCodeMins;
     const topicsDone = m.weeks
       .flatMap((w) => w.topics.map((t) => `${w.id}:${t}`))
       .filter((k) => db.roadmap.topicCompleted[k]).length;
