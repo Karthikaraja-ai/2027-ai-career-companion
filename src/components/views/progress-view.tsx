@@ -155,7 +155,7 @@ export function ProgressView() {
       <SectionHeading
         handLabel="365-day growth measurement & backups"
         title="Progress & Analytics"
-        subtitle="Compare monthly study hours, inspect skill growth, edit any 2027 date, run the live AI Progress Analyst, or export JSON/CSV backups."
+        subtitle="Study hours combine manually logged sessions with estimates from completed roadmap topics and accepted LeetCode problems. Estimates are labelled and are not stopwatch records."
         shadow="pink"
         right={
           <div className="flex flex-wrap gap-2">
@@ -219,7 +219,7 @@ export function ProgressView() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <PlannerCard tone="paper" tape="sky" tapePosition="left" className="lg:col-span-7">
           <h2 className="font-display text-xl font-bold italic text-charcoal">
-            2027 monthly study hours
+            2027 estimated study hours
           </h2>
           <div className="mt-4 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
