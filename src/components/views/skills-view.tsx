@@ -84,6 +84,27 @@ export function SkillsView() {
         </p>
       </PlannerCard>
 
+      <PlannerCard soft tone="paper" className="space-y-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Skill growth percentage</p>
+          <h2 className="mt-1 font-display text-xl font-bold italic text-charcoal">How your proficiency is measured</h2>
+          <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+            Each percentage represents an evidence-based proficiency level. It is not course completion or study time, and it only changes when you update a skill level using your learning, assessments and practical work as evidence.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {LEVELS.map((level) => (
+            <div key={level.value} className="rounded-xl border border-charcoal/25 bg-paper px-3 py-2">
+              <p className="text-xs font-medium text-charcoal">{level.label}</p>
+              <p className="mt-1 text-lg font-bold tabular-nums text-deep-green">{PROFICIENCY_SCORE[level.value]}%</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] leading-relaxed text-ink-muted">
+          Learning = 25%, Practicing = 50%, Proficient = 80%, Demonstrated = 100%. Not started = 0%. Your overall skill growth is the average of the 10 skill percentages.
+        </p>
+      </PlannerCard>
+
       <div className="flex flex-wrap gap-2">
         {(["All", "Core AI", "Engineering"] as const).map((g) => (
           <button
