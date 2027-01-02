@@ -26,11 +26,52 @@ export function createDefaultSkills(): SkillRecord[] {
     { id: "skill-git", name: "Git and GitHub", group: "Engineering" },
     { id: "skill-deploy", name: "Deployment and Testing", group: "Engineering" },
   ];
+  const evidenceBasedStartingLevels: Record<string, { proficiency: SkillRecord["proficiency"]; practicalNotes: string }> = {
+    "skill-python": {
+      proficiency: "practicing",
+      practicalNotes: "Completed Python fundamentals, data types, operators, conditionals, loops, strings, lists, tuples, sets, dictionaries and comprehensions. Continuing with functions and deeper problem solving.",
+    },
+    "skill-math-stats": {
+      proficiency: "learning",
+      practicalNotes: "Currently building mathematics and aptitude foundations alongside TCS NQT preparation.",
+    },
+    "skill-ml": {
+      proficiency: "learning",
+      practicalNotes: "Completed hands-on ML projects including credit risk prediction and disease prediction; continue strengthening theory, evaluation and model selection.",
+    },
+    "skill-dl": {
+      proficiency: "learning",
+      practicalNotes: "Built CNN-based speech emotion recognition and EMNIST character recognition projects; continue studying architectures and model evaluation.",
+    },
+    "skill-genai": {
+      proficiency: "learning",
+      practicalNotes: "Built KuralAI, a multilingual AI learning assistant, and explored prompt engineering and LLM integration.",
+    },
+    "skill-agentic": {
+      proficiency: "learning",
+      practicalNotes: "Primary 2027 specialization goal. Currently exploring agentic AI; advance through tool use, workflows, memory and evaluation projects.",
+    },
+    "skill-apis": {
+      proficiency: "practicing",
+      practicalNotes: "Built a FastAPI backend for KuralAI and worked with API providers and application integration.",
+    },
+    "skill-sql": {
+      proficiency: "learning",
+      practicalNotes: "Database experience includes SQLite and Neon Postgres in KuralAI; continue practicing SQL queries and data modelling.",
+    },
+    "skill-git": {
+      proficiency: "practicing",
+      practicalNotes: "Maintains GitHub project repositories and has worked with commits, deployment fixes and project updates.",
+    },
+    "skill-deploy": {
+      proficiency: "practicing",
+      practicalNotes: "Deployed projects using Vercel and Render and worked through backend deployment configuration and testing.",
+    },
+  };
   return items.map((s) => ({
     ...s,
-    proficiency: "not_started",
+    ...evidenceBasedStartingLevels[s.id],
     assessmentScores: [],
-    practicalNotes: "",
     revisionDates: [],
     updatedAt: now,
   }));
@@ -406,7 +447,19 @@ export async function readDatabase(): Promise<CompanionDatabase> {
       const existing = Array.isArray(parsed.skills) ? parsed.skills : [];
       if (existing.length === 0) return defaults.skills;
       const byId = new Map(existing.map((s) => [s.id, s]));
-      return defaults.skills.map((def) => byId.get(def.id) ?? def);
+      return defaults.skills.map((def) => {
+        const saved = byId.get(def.id);
+        if (!saved) return def;
+        // Upgrade only untouched original defaults. Preserve any skill the user has edited.
+        if (
+          saved.proficiency === "not_started" &&
+          saved.updatedAt === "2027-01-01T00:00:00.000Z" &&
+          !saved.practicalNotes?.trim()
+        ) {
+          return { ...saved, proficiency: def.proficiency, practicalNotes: def.practicalNotes };
+        }
+        return saved;
+      });
     })(),
     leetcodeProblems: [...(Array.isArray(parsed.leetcodeProblems) ? parsed.leetcodeProblems : []), ...defaults.leetcodeProblems.filter((seed) => !(parsed.leetcodeProblems ?? []).some((item) => item.number === seed.number))],
     tasks: [...(Array.isArray(parsed.tasks) ? parsed.tasks : []), ...defaults.tasks.filter((seed) => !(parsed.tasks ?? []).some((item) => item.id === seed.id))],
