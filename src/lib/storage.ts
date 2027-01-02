@@ -379,6 +379,7 @@ export async function readDatabase(): Promise<CompanionDatabase> {
       weekStatuses: parsed.roadmap?.weekStatuses ?? {},
       topicCompleted: {
         // Python topics already completed in the learner's January study sessions.
+        "2027-01-w1:Python introduction and installation": true,
         "2027-01-w1:Variables and naming conventions": true,
         "2027-01-w1:Data types": true,
         "2027-01-w1:Input and output": true,
