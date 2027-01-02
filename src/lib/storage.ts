@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
-import type { CompanionDatabase, SkillRecord, SystemStatus } from "@/types/companion";
+import type { CompanionDatabase, DailyTask, LearningNote, LeetCodeProblem, ProjectItem, SkillRecord, SystemStatus } from "@/types/companion";
 import { DEFAULT_NQT_CONFIG } from "@/lib/nqt-data";
 
 // Use writable /tmp on serverless read-only filesystems (e.g. Vercel without Supabase yet)
@@ -38,7 +38,7 @@ export function createDefaultSkills(): SkillRecord[] {
 
 const HISTORY_DATE = "2027-01-02T00:00:00.000Z";
 
-const KNOWN_LEETCODE = [
+const KNOWN_LEETCODE: LeetCodeProblem[] = [
   [1,"Two Sum","Easy","Arrays & Hashing"],
   [4,"Median of Two Sorted Arrays","Hard","Binary Search"],
   [53,"Maximum Subarray","Medium","Kadane's Algorithm"],
@@ -88,23 +88,23 @@ const KNOWN_LEETCODE = [
   [153,"Find Minimum in Rotated Sorted Array","Medium","Binary Search"],
   [34,"Find First and Last Position of Element in Sorted Array","Medium","Binary Search"],
   [283,"Move Zeroes","Easy","Two Pointers"],
-].map(([number,title,difficulty,topic]) => ({
+ ] as [number, string, "Easy" | "Medium" | "Hard", string][]).map(([number,title,difficulty,topic]) => ({
   id: `history-lc-${number}`, number, title, difficulty, topic,
   attempts: 1, accepted: true, solutionApproach: "Previously solved and tracked from the learner's study history.",
   revisionDates: [], solvedDate: null, createdAt: HISTORY_DATE, updatedAt: HISTORY_DATE,
 }));
 
-const ATTEMPTED_LEETCODE = [
+const ATTEMPTED_LEETCODE: LeetCodeProblem[] = [
   [2,"Add Two Numbers","Medium","Linked List","Wrong Answer attempt recorded; not marked accepted."],
   [141,"Linked List Cycle","Easy","Linked List","Initial TLE/debugging attempt recorded; accepted status not confirmed."],
   [424,"Longest Repeating Character Replacement","Medium","Sliding Window","Started; completion not confirmed."],
-].map(([number,title,difficulty,topic,note]) => ({
+ ] as [number, string, "Easy" | "Medium" | "Hard", string, string][]).map(([number,title,difficulty,topic,note]) => ({
   id: `history-lc-${number}`, number, title, difficulty, topic,
   attempts: 1, accepted: false, solutionApproach: note,
   revisionDates: [], solvedDate: null, createdAt: HISTORY_DATE, updatedAt: HISTORY_DATE,
 }));
 
-const COMPLETED_PROJECTS = [
+const COMPLETED_PROJECTS: ProjectItem[] = [
   {
     id: "history-project-kuralai", title: "KuralAI – Voice-First Multilingual Learning Assistant",
     description: "A voice-first AI tutor and translator for Indian students, supporting English, Tamil and Tanglish across learning topics. Includes a FastAPI backend, provider fallback/demo mode and deployed web app.",
@@ -164,13 +164,13 @@ const COMPLETED_PROJECTS = [
   }
 ];
 
-const HISTORY_TASKS = [
+const HISTORY_TASKS: DailyTask[] = [
   {id:"history-task-python",title:"Continue Python foundations: complete dictionary final assessment",category:"Python",priority:"high",dueDate:"2027-01-02",durationMinutes:60,notes:"Dictionary final assessment is still pending; continue with functions after evaluation.",completed:false,createdAt:HISTORY_DATE},
   {id:"history-task-leetcode",title:"Solve 5 new unique LeetCode problems and record accepted status",category:"Coding Practice",priority:"high",dueDate:"2027-01-02",durationMinutes:60,notes:"Do not repeat problems already attempted or solved; update attempts and solution notes.",completed:false,createdAt:HISTORY_DATE},
   {id:"history-task-nqt",title:"Continue TCS NQT aptitude practice from Number System",category:"TCS NQT",priority:"medium",dueDate:"2027-01-02",durationMinutes:30,notes:"Continue with factors and multiples and review mistakes.",completed:false,createdAt:HISTORY_DATE},
 ];
 
-const HISTORY_NOTES = [{
+const HISTORY_NOTES: LearningNote[] = [{
   id:"history-learning-journey-2027-01-02",title:"Learning progress carried into 2027",
   subject:"Learning Journey",content:"Python: completed fundamentals, strings, lists, tuples, sets, dictionaries and list comprehensions; dictionary final assessment remains pending. LeetCode: imported previously confirmed accepted problems and separate attempted/in-progress entries; accepted count is based on unique problem numbers. TCS NQT: started Number System mini-tests and Factors & Multiples practice. Projects: KuralAI, four CodeAlpha ML internship projects, and Cinema Planner 2027 recorded as completed. Current 2027 focus: build a strong Python foundation for specialised Agentic AI engineering, with TCS NQT as a parallel goal.",
   codeSnippet:"",difficult:false,needsRevision:false,nextRevisionDate:null,revisionCount:0,createdAt:HISTORY_DATE,updatedAt:HISTORY_DATE
