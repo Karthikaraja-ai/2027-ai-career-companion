@@ -215,6 +215,45 @@ export function ProgressView() {
         )}
       </PlannerCard>
 
+      {/* Study Hours Breakdown */}
+      <PlannerCard tone="mint" tape="yellow" tapePosition="left">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Your learning time</p>
+            <h2 className="font-display text-3xl font-bold italic text-charcoal">
+              {metrics.totalStudyHours.toFixed(1)} hours
+            </h2>
+            <p className="mt-1 text-xs text-ink-secondary">
+              Based on completed learning and manually logged sessions.
+            </p>
+          </div>
+          <div className="rounded-xl border-2 border-charcoal bg-paper px-4 py-2 text-right">
+            <p className="text-[10px] uppercase tracking-wide text-ink-secondary">Completed Python topics</p>
+            <p className="text-xl font-bold text-charcoal">{metrics.roadmapTopicsDone}</p>
+          </div>
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Python / roadmap estimate</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.estimatedRoadmapHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">{metrics.roadmapTopicsDone} completed topics × 30 min</p>
+          </div>
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Accepted LeetCode estimate</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.estimatedLeetCodeHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">{metrics.uniqueLeetCodeSolved} unique accepted problems × 45 min</p>
+          </div>
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Manually logged sessions</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.loggedStudyHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">Time entered in your study log</p>
+          </div>
+        </div>
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
+          Estimates are approximate learning-time credits, not stopwatch records. Projects and tasks are not added unless their study time is logged, to avoid double-counting.
+        </p>
+      </PlannerCard>
+
       {/* Charts Row */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <PlannerCard tone="paper" tape="sky" tapePosition="left" className="lg:col-span-7">
