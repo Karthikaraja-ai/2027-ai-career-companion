@@ -36,6 +36,146 @@ export function createDefaultSkills(): SkillRecord[] {
   }));
 }
 
+const HISTORY_DATE = "2027-01-02T00:00:00.000Z";
+
+const KNOWN_LEETCODE = [
+  [1,"Two Sum","Easy","Arrays & Hashing"],
+  [4,"Median of Two Sorted Arrays","Hard","Binary Search"],
+  [53,"Maximum Subarray","Medium","Kadane's Algorithm"],
+  [121,"Best Time to Buy and Sell Stock","Easy","Arrays"],
+  [125,"Valid Palindrome","Easy","Two Pointers"],
+  [217,"Contains Duplicate","Easy","Arrays & Hashing"],
+  [238,"Product of Array Except Self","Medium","Arrays & Prefix Sum"],
+  [347,"Top K Frequent Elements","Medium","Heap & Hashing"],
+  [15,"3Sum","Medium","Two Pointers"],
+  [128,"Longest Consecutive Sequence","Medium","Arrays & Hashing"],
+  [46,"Permutations","Medium","Backtracking"],
+  [322,"Coin Change","Medium","Dynamic Programming"],
+  [70,"Climbing Stairs","Easy","Dynamic Programming"],
+  [198,"House Robber","Medium","Dynamic Programming"],
+  [704,"Binary Search","Easy","Binary Search"],
+  [150,"Evaluate Reverse Polish Notation","Medium","Stack"],
+  [207,"Course Schedule","Medium","Graph & Topological Sort"],
+  [417,"Pacific Atlantic Water Flow","Medium","Graph / DFS"],
+  [560,"Subarray Sum Equals K","Medium","Prefix Sum"],
+  [739,"Daily Temperatures","Medium","Monotonic Stack"],
+  [695,"Max Area of Island","Medium","Graph / DFS"],
+  [994,"Rotting Oranges","Medium","BFS"],
+  [200,"Number of Islands","Medium","Graph / DFS"],
+  [547,"Number of Provinces","Medium","Graph / DFS"],
+  [841,"Keys and Rooms","Medium","Graph / DFS"],
+  [2385,"Amount of Time for Binary Tree to Be Infected","Medium","Tree / BFS"],
+  [1658,"Minimum Operations to Reduce X to Zero","Medium","Sliding Window"],
+  [1004,"Max Consecutive Ones III","Medium","Sliding Window"],
+  [713,"Subarray Product Less Than K","Medium","Sliding Window"],
+  [239,"Sliding Window Maximum","Hard","Sliding Window / Deque"],
+  [209,"Minimum Size Subarray Sum","Medium","Sliding Window"],
+  [438,"Find All Anagrams in a String","Medium","Sliding Window"],
+  [567,"Permutation in String","Medium","Sliding Window"],
+  [54,"Spiral Matrix","Medium","Matrix"],
+  [48,"Rotate Image","Medium","Matrix"],
+  [73,"Set Matrix Zeroes","Medium","Matrix"],
+  [74,"Search a 2D Matrix","Medium","Binary Search / Matrix"],
+  [36,"Valid Sudoku","Medium","Hashing / Matrix"],
+  [102,"Binary Tree Level Order Traversal","Medium","Tree / BFS"],
+  [62,"Unique Paths","Medium","Dynamic Programming"],
+  [215,"Kth Largest Element in an Array","Medium","Heap / Quickselect"],
+  [49,"Group Anagrams","Medium","Arrays & Hashing"],
+  [11,"Container With Most Water","Medium","Two Pointers"],
+  [300,"Longest Increasing Subsequence","Medium","Dynamic Programming"],
+  [199,"Binary Tree Right Side View","Medium","Tree / BFS"],
+  [155,"Min Stack","Medium","Stack"],
+  [153,"Find Minimum in Rotated Sorted Array","Medium","Binary Search"],
+  [34,"Find First and Last Position of Element in Sorted Array","Medium","Binary Search"],
+  [283,"Move Zeroes","Easy","Two Pointers"],
+].map(([number,title,difficulty,topic]) => ({
+  id: `history-lc-${number}`, number, title, difficulty, topic,
+  attempts: 1, accepted: true, solutionApproach: "Previously solved and tracked from the learner's study history.",
+  revisionDates: [], solvedDate: null, createdAt: HISTORY_DATE, updatedAt: HISTORY_DATE,
+}));
+
+const ATTEMPTED_LEETCODE = [
+  [2,"Add Two Numbers","Medium","Linked List","Wrong Answer attempt recorded; not marked accepted."],
+  [141,"Linked List Cycle","Easy","Linked List","Initial TLE/debugging attempt recorded; accepted status not confirmed."],
+  [424,"Longest Repeating Character Replacement","Medium","Sliding Window","Started; completion not confirmed."],
+].map(([number,title,difficulty,topic,note]) => ({
+  id: `history-lc-${number}`, number, title, difficulty, topic,
+  attempts: 1, accepted: false, solutionApproach: note,
+  revisionDates: [], solvedDate: null, createdAt: HISTORY_DATE, updatedAt: HISTORY_DATE,
+}));
+
+const COMPLETED_PROJECTS = [
+  {
+    id: "history-project-kuralai", title: "KuralAI – Voice-First Multilingual Learning Assistant",
+    description: "A voice-first AI tutor and translator for Indian students, supporting English, Tamil and Tanglish across learning topics. Includes a FastAPI backend, provider fallback/demo mode and deployed web app.",
+    difficulty: "Advanced", technologies: ["Python","FastAPI","AI/LLM APIs","SQLite","Neon Postgres","Vercel","Render"],
+    objectives: ["Build an accessible multilingual AI tutor","Support tutoring and translation workflows","Deploy the application and publish the Agensi tutor skill"],
+    milestones: [{id:"kural-m1",title:"Build and test FastAPI tutor backend",completed:true},{id:"kural-m2",title:"Deploy KuralAI web application",completed:true},{id:"kural-m3",title:"Publish KuralAI tutor skill on Agensi",completed:true}],
+    githubUrl:"https://github.com/Karthikaraja-ai/KuralAI", deploymentUrl:"https://kural-ai-eta.vercel.app/",
+    docsUrl:"https://www.agensi.io/skills/kuralai-multilingual-interactive-ai-tutor",
+    debuggingNotes:"Test suite previously passed 13/13; provider fallback and deployment fixes completed.",
+    finalReview:"Published project and standalone tutor skill.", status:"completed", createdAt:HISTORY_DATE
+  },
+  {
+    id:"history-project-credit-risk", title:"Credit Risk Prediction – CodeAlpha Internship",
+    description:"Machine learning credit-risk classification project. Recorded evaluation: accuracy 0.721 and ROC-AUC 0.7921.",
+    difficulty:"Intermediate", technologies:["Python","Machine Learning","Classification","Model Evaluation"],
+    objectives:["Build a credit-risk classifier","Evaluate predictive performance"],
+    milestones:[{id:"cr-m1",title:"Train and evaluate credit-risk model",completed:true}],
+    githubUrl:"",deploymentUrl:"",docsUrl:"",debuggingNotes:"Recorded accuracy 0.721; ROC-AUC 0.7921.",
+    finalReview:"Completed as part of CodeAlpha ML internship.",status:"completed",createdAt:HISTORY_DATE
+  },
+  {
+    id:"history-project-speech-emotion",title:"Speech Emotion Recognition – CodeAlpha Internship",
+    description:"Speech emotion recognition project using a CNN. Recorded accuracy: 57.64%.",
+    difficulty:"Intermediate",technologies:["Python","CNN","Deep Learning","Audio Processing"],
+    objectives:["Train a CNN for speech emotion recognition","Evaluate classification performance"],
+    milestones:[{id:"ser-m1",title:"Train and evaluate CNN model",completed:true}],
+    githubUrl:"",deploymentUrl:"",docsUrl:"",debuggingNotes:"Recorded model accuracy 57.64%.",
+    finalReview:"Completed as part of CodeAlpha ML internship.",status:"completed",createdAt:HISTORY_DATE
+  },
+  {
+    id:"history-project-disease",title:"Disease Prediction – CodeAlpha Internship",
+    description:"Disease prediction classification project using XGBoost.",
+    difficulty:"Intermediate",technologies:["Python","XGBoost","Machine Learning","Classification"],
+    objectives:["Build a disease prediction model","Evaluate model performance"],
+    milestones:[{id:"dp-m1",title:"Train and evaluate XGBoost model",completed:true}],
+    githubUrl:"",deploymentUrl:"",docsUrl:"",debuggingNotes:"Recorded evaluation metric 0.282; exact metric label not retained.",
+    finalReview:"Completed as part of CodeAlpha ML internship.",status:"completed",createdAt:HISTORY_DATE
+  },
+  {
+    id:"history-project-emnist",title:"EMNIST Character Recognition – CodeAlpha Internship",
+    description:"Character recognition project using the EMNIST dataset. Recorded validation score: 0.8760.",
+    difficulty:"Intermediate",technologies:["Python","Deep Learning","Computer Vision","EMNIST"],
+    objectives:["Train a character recognition model","Evaluate validation performance"],
+    milestones:[{id:"em-m1",title:"Train and validate EMNIST model",completed:true}],
+    githubUrl:"",deploymentUrl:"",docsUrl:"",debuggingNotes:"Recorded validation score 0.8760.",
+    finalReview:"Completed as part of CodeAlpha ML internship.",status:"completed",createdAt:HISTORY_DATE
+  },
+  {
+    id:"history-project-cinema-planner",title:"Cinema Planner 2027 – Digital Planner",
+    description:"A multi-user digital 2027 planner inspired by a shared planner PDF, with a cinema-style page-turning experience, daily to-do lists and account-isolated saved progress.",
+    difficulty:"Intermediate",technologies:["Next.js","React","TypeScript","Vercel"],
+    objectives:["Create a digital alternative to a physical yearly planner","Support separate user accounts and persistent daily planning"],
+    milestones:[{id:"cp-m1",title:"Build cinema-inspired planner experience",completed:true},{id:"cp-m2",title:"Add daily to-do list and account-isolated saving",completed:true},{id:"cp-m3",title:"Deploy planner",completed:true}],
+    githubUrl:"",deploymentUrl:"https://cinema-planner-2027.vercel.app/",docsUrl:"",
+    debuggingNotes:"Preserve the existing planner design and multi-user saved data.",
+    finalReview:"Deployed digital planner.",status:"completed",createdAt:HISTORY_DATE
+  }
+];
+
+const HISTORY_TASKS = [
+  {id:"history-task-python",title:"Continue Python foundations: complete dictionary final assessment",category:"Python",priority:"high",dueDate:"2027-01-02",durationMinutes:60,notes:"Dictionary final assessment is still pending; continue with functions after evaluation.",completed:false,createdAt:HISTORY_DATE},
+  {id:"history-task-leetcode",title:"Solve 5 new unique LeetCode problems and record accepted status",category:"Coding Practice",priority:"high",dueDate:"2027-01-02",durationMinutes:60,notes:"Do not repeat problems already attempted or solved; update attempts and solution notes.",completed:false,createdAt:HISTORY_DATE},
+  {id:"history-task-nqt",title:"Continue TCS NQT aptitude practice from Number System",category:"TCS NQT",priority:"medium",dueDate:"2027-01-02",durationMinutes:30,notes:"Continue with factors and multiples and review mistakes.",completed:false,createdAt:HISTORY_DATE},
+];
+
+const HISTORY_NOTES = [{
+  id:"history-learning-journey-2027-01-02",title:"Learning progress carried into 2027",
+  subject:"Learning Journey",content:"Python: completed fundamentals, strings, lists, tuples, sets, dictionaries and list comprehensions; dictionary final assessment remains pending. LeetCode: imported previously confirmed accepted problems and separate attempted/in-progress entries; accepted count is based on unique problem numbers. TCS NQT: started Number System mini-tests and Factors & Multiples practice. Projects: KuralAI, four CodeAlpha ML internship projects, and Cinema Planner 2027 recorded as completed. Current 2027 focus: build a strong Python foundation for specialised Agentic AI engineering, with TCS NQT as a parallel goal.",
+  codeSnippet:"",difficult:false,needsRevision:false,nextRevisionDate:null,revisionCount:0,createdAt:HISTORY_DATE,updatedAt:HISTORY_DATE
+}];
+
 export function createDefaultDatabase(): CompanionDatabase {
   return {
     profile: {
@@ -57,13 +197,13 @@ export function createDefaultDatabase(): CompanionDatabase {
       topicCompleted: {},
     },
     skills: createDefaultSkills(),
-    leetcodeProblems: [],
-    tasks: [],
+    leetcodeProblems: [...KNOWN_LEETCODE, ...ATTEMPTED_LEETCODE],
+    tasks: HISTORY_TASKS,
     studySessions: [],
     lessonProgress: {},
     agenticProgress: {},
     assessmentResults: [],
-    projects: [
+    projects: [...COMPLETED_PROJECTS,
       {
         id: "proj-study-tracker",
         title: "Personal Study Tracker (Python CLI)",
@@ -149,7 +289,7 @@ export function createDefaultDatabase(): CompanionDatabase {
         createdAt: "2027-01-01T00:00:00.000Z",
       },
     ],
-    notes: [],
+    notes: HISTORY_NOTES,
     conversations: [],
     monthlyReviews: [],
     nqtConfig: DEFAULT_NQT_CONFIG,
@@ -267,14 +407,14 @@ export async function readDatabase(): Promise<CompanionDatabase> {
       const byId = new Map(existing.map((s) => [s.id, s]));
       return defaults.skills.map((def) => byId.get(def.id) ?? def);
     })(),
-    leetcodeProblems: Array.isArray(parsed.leetcodeProblems) ? parsed.leetcodeProblems : [],
-    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+    leetcodeProblems: [...(Array.isArray(parsed.leetcodeProblems) ? parsed.leetcodeProblems : []), ...defaults.leetcodeProblems.filter((seed) => !(parsed.leetcodeProblems ?? []).some((item) => item.number === seed.number))],
+    tasks: [...(Array.isArray(parsed.tasks) ? parsed.tasks : []), ...defaults.tasks.filter((seed) => !(parsed.tasks ?? []).some((item) => item.id === seed.id))],
     studySessions: Array.isArray(parsed.studySessions) ? parsed.studySessions : [],
     lessonProgress: parsed.lessonProgress ?? {},
     agenticProgress: parsed.agenticProgress ?? {},
     assessmentResults: Array.isArray(parsed.assessmentResults) ? parsed.assessmentResults : [],
-    projects: Array.isArray(parsed.projects) ? parsed.projects : defaults.projects,
-    notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+    projects: [...(Array.isArray(parsed.projects) ? parsed.projects : []), ...defaults.projects.filter((seed) => !(parsed.projects ?? []).some((item) => item.id === seed.id))],
+    notes: [...(Array.isArray(parsed.notes) ? parsed.notes : []), ...defaults.notes.filter((seed) => !(parsed.notes ?? []).some((item) => item.id === seed.id))],
     conversations: Array.isArray(parsed.conversations) ? parsed.conversations : [],
     monthlyReviews: Array.isArray(parsed.monthlyReviews) ? parsed.monthlyReviews : [],
   };
