@@ -38,7 +38,7 @@ export function createDefaultSkills(): SkillRecord[] {
 
 const HISTORY_DATE = "2027-01-02T00:00:00.000Z";
 
-const KNOWN_LEETCODE: LeetCodeProblem[] = [
+const KNOWN_LEETCODE: LeetCodeProblem[] = ([
   [1,"Two Sum","Easy","Arrays & Hashing"],
   [4,"Median of Two Sorted Arrays","Hard","Binary Search"],
   [53,"Maximum Subarray","Medium","Kadane's Algorithm"],
@@ -94,7 +94,7 @@ const KNOWN_LEETCODE: LeetCodeProblem[] = [
   revisionDates: [], solvedDate: null, createdAt: HISTORY_DATE, updatedAt: HISTORY_DATE,
 }));
 
-const ATTEMPTED_LEETCODE: LeetCodeProblem[] = [
+const ATTEMPTED_LEETCODE: LeetCodeProblem[] = ([
   [2,"Add Two Numbers","Medium","Linked List","Wrong Answer attempt recorded; not marked accepted."],
   [141,"Linked List Cycle","Easy","Linked List","Initial TLE/debugging attempt recorded; accepted status not confirmed."],
   [424,"Longest Repeating Character Replacement","Medium","Sliding Window","Started; completion not confirmed."],
