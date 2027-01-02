@@ -12,6 +12,9 @@ export const PROFICIENCY_SCORE: Record<SkillProficiency, number> = {
 export interface OverallCareerMetrics {
   totalStudyMinutes: number;
   totalStudyHours: number;
+  loggedStudyHours: number;
+  estimatedRoadmapHours: number;
+  estimatedLeetCodeHours: number;
   activeDaysCount: number;
   consistencyPct: number;
   currentStreak: number;
@@ -221,6 +224,9 @@ export function computeOverallCareerMetrics(db: CompanionDatabase): OverallCaree
   return {
     totalStudyMinutes,
     totalStudyHours,
+    loggedStudyHours: Math.round((loggedStudyMinutes / 60) * 10) / 10,
+    estimatedRoadmapHours: Math.round((estimatedRoadmapMinutes / 60) * 10) / 10,
+    estimatedLeetCodeHours: Math.round((estimatedLeetCodeMinutes / 60) * 10) / 10,
     activeDaysCount,
     consistencyPct,
     currentStreak,
