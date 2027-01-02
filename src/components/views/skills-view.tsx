@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Award, Plus, RotateCcw } from "lucide-react";
 import { useCompanion } from "@/components/companion-provider";
-import { PROFICIENCY_SCORE } from "@/lib/metrics";
+import { PROFICIENCY_SCORE, computeOverallCareerMetrics } from "@/lib/metrics";
 import { PlannerCard, ProgressBar, SectionHeading } from "@/components/planner-ui";
 import { cn, getTodayIso } from "@/lib/utils";
 import type { SkillProficiency, SkillRecord } from "@/types/companion";
@@ -21,6 +21,8 @@ export function SkillsView() {
   const [groupFilter, setGroupFilter] = useState<"All" | "Core AI" | "Engineering">("All");
 
   if (!db) return null;
+
+  const metrics = computeOverallCareerMetrics(db);
 
   const filtered =
     groupFilter === "All" ? db.skills : db.skills.filter((s) => s.group === groupFilter);
@@ -43,6 +45,44 @@ export function SkillsView() {
           </div>
         }
       />
+
+      <PlannerCard tone="mint" tape="yellow" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Learning time invested</p>
+            <h2 className="font-display text-3xl font-bold italic text-charcoal tabular-nums">
+              {metrics.totalStudyHours.toFixed(1)} hours
+            </h2>
+            <p className="mt-1 text-xs text-ink-secondary">
+              Your completed Python roadmap topics, accepted LeetCode problems and manually logged sessions.
+            </p>
+          </div>
+          <div className="rounded-xl border-2 border-charcoal bg-paper px-4 py-2 text-right">
+            <p className="text-[10px] uppercase tracking-wide text-ink-secondary">Skills at proficient level</p>
+            <p className="text-xl font-bold text-charcoal">{demonstratedCount}/{db.skills.length}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Completed roadmap</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.estimatedRoadmapHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">{metrics.roadmapTopicsDone} topics × 30 min</p>
+          </div>
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Accepted LeetCode</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.estimatedLeetCodeHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">{metrics.uniqueLeetCodeSolved} unique problems × 45 min</p>
+          </div>
+          <div className="rounded-xl border border-charcoal/30 bg-paper p-3">
+            <p className="text-xs text-ink-secondary">Manually logged</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-charcoal">{metrics.loggedStudyHours.toFixed(1)}h</p>
+            <p className="text-[11px] text-ink-muted">Time entered in your study log</p>
+          </div>
+        </div>
+        <p className="text-[11px] leading-relaxed text-ink-muted">
+          These are approximate learning-time credits, not stopwatch records. Skill proficiency is tracked separately and is not automatically increased by hours.
+        </p>
+      </PlannerCard>
 
       <div className="flex flex-wrap gap-2">
         {(["All", "Core AI", "Engineering"] as const).map((g) => (
